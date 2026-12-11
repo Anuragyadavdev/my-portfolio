@@ -115,60 +115,61 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(el);
     });
     
-    // ---------- DSA Category Click ----------
-    const dsaCategories = document.querySelectorAll('.dsa-category');
-    const dsaViz = document.getElementById('dsaViz');
-    
-    const dsaMessages = {
-        arrays: '📊 Arrays: Sequential data structures. O(1) access, O(n) search.',
-        strings: '🔤 Strings: Text manipulation. Pattern matching, palindromes, anagrams.',
-        linkedlist: '🔗 Linked Lists: Dynamic data chains. O(1) insert/delete at head.',
-        trees: '🌳 Trees: Hierarchical structures. BST, AVL, traversals (DFS/BFS).',
-        graphs: '📈 Graphs: Networks of nodes. BFS, DFS, Dijkstra, shortest paths.',
-        dp: '🧩 Dynamic Programming: Overlapping subproblems. Memoization + tabulation.',
-        binarysearch: '🔎 Binary Search: O(log n) search on sorted data. Divide and conquer.',
-        recursion: '🔄 Recursion: Problems that call themselves. Base case + recursive step.',
-        sorting: '📐 Sorting: Organizing data. Merge, Quick, Bubble, Selection sort.',
-        hashing: '🔑 Hashing: O(1) average access. Hash functions, collision resolution.',
-        twopointers: '👆 Two Pointers: Efficient array traversal. Used in sorting, searching.',
-        graphalgo: '🧠 Graph Algorithms: Advanced graph techniques. Topological sort, MST, Floyd-Warshall.'
+    // ---------- Project demo videos ----------
+    // Drop files into assets/videos/ named project-1.mp4, project-2.mp4, project-3.mp4 (matching card order).
+    // A YouTube link also works: data-video="https://youtu.be/VIDEO_ID". No file = "Demo video coming soon".
+    const vModal = document.getElementById('videoModal'), vHolder = document.getElementById('videoHolder');
+    let vOpener = null;
+    const ytId = u => (u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+    const openVideo = (src, title, btn) => {
+        const yt = ytId(src);
+        vHolder.innerHTML = yt
+            ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="${title} demo"></iframe>`
+            : `<video src="${src}" controls autoplay playsinline></video>`;
+        document.getElementById('videoTitle').textContent = title + ' · demo';
+        vOpener = btn; vModal.hidden = false; document.getElementById('videoClose').focus();
     };
-    
-    dsaCategories.forEach(cat => {
-        cat.addEventListener('click', function() {
-            const algo = this.dataset.algo;
-            
-            // Remove active class from all
-            dsaCategories.forEach(c => c.classList.remove('active'));
-            this.classList.add('active');
-            
-            // Show visualization
-            if (dsaViz) {
-                const message = dsaMessages[algo] || '🧠 Exploring algorithms...';
-                dsaViz.innerHTML = `
-                    <div style="text-align: center; padding: 40px 20px;">
-                        <span style="font-size: 3rem; display: block; margin-bottom: 12px;">${message.split(' ')[0]}</span>
-                        <p style="color: var(--text-secondary); font-size: 1rem; max-width: 400px; margin: 0 auto;">
-                            ${message}
-                        </p>
-                        <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 16px; font-family: var(--font-mono);">
-                            ⚡ Interactive visualization coming soon
-                        </p>
-                    </div>
-                `;
+    const closeVideo = () => { vModal.hidden = true; vHolder.innerHTML = ''; vOpener?.focus(); };
+    document.getElementById('videoClose').onclick = closeVideo;
+    vModal.addEventListener('click', e => { if (e.target === vModal) closeVideo(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !vModal.hidden) closeVideo(); });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+        const src = (card.dataset.video || '').trim(), preview = card.querySelector('.project-preview');
+        const title = card.querySelector('.project-title').textContent.trim();
+        const enable = thumbHTML => {
+            preview.innerHTML = `${thumbHTML}<button class="play-btn" aria-label="Play ${title} demo video"><i class="fas fa-play"></i><span>Watch demo</span></button>`;
+            const thumb = preview.querySelector('video');
+            if (thumb) { // silent live preview on hover
+                card.addEventListener('mouseenter', () => thumb.play().catch(() => {}));
+                card.addEventListener('mouseleave', () => thumb.pause());
             }
-        });
+            const btn = preview.querySelector('.play-btn');
+            btn.addEventListener('click', () => openVideo(src, title, btn));
+            preview.classList.add('has-video');
+        };
+        if (!src) return;
+        const yt = ytId(src);
+        if (yt) return enable(`<img class="project-video" src="https://img.youtube.com/vi/${yt}/hqdefault.jpg" alt="" />`);
+        // only switch to the player once the file actually loads; a missing file keeps the placeholder
+        const probe = document.createElement('video');
+        Object.assign(probe, { muted: true, loop: true, playsInline: true, preload: 'metadata', className: 'project-video' });
+        probe.addEventListener('loadeddata', () => { probe.currentTime = Math.min(1, probe.duration / 4 || 0); enable(''); preview.prepend(probe); }, { once: true });
+        probe.src = src + '#t=1';
     });
-    
-    // ---------- Contact Form ----------
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thanks for reaching out! I\'ll get back to you soon. 🚀');
-            this.reset();
-        });
-    }
+
+    // ---------- Links not ready yet ----------
+    document.querySelectorAll('.project-card a[href="#"]').forEach(a => {
+        a.classList.add('is-soon');
+        a.title = 'Link coming soon';
+        a.addEventListener('click', ev => ev.preventDefault());
+    });
+
+    // ---------- Cursor colour glow ----------
+    document.addEventListener('pointermove', ev => {
+        document.body.style.setProperty('--mx', ev.clientX + 'px');
+        document.body.style.setProperty('--my', ev.clientY + 'px');
+    });
     
     // ---------- Resume Button ----------
     // const resumeBtn = document.getElementById('resumeBtn');

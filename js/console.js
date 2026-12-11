@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
         historyIndex = commandHistory.length;
         
         // Echo the command
-        addOutput(`<span class="prompt">$</span> ${cmd.trim()}`);
+        addOutput(`<span class="prompt">$</span> ${cmd.trim().replace(/[<>&]/g, '')}`);
         
         // Process command
         switch(trimmed) {
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     &nbsp;&nbsp;<span style="color: var(--accent-secondary);">dsa</span> &nbsp;&nbsp;&nbsp; - DSA stats<br />
                     &nbsp;&nbsp;<span style="color: var(--accent-secondary);">contact</span> &nbsp;- Contact info<br />
                     &nbsp;&nbsp;<span style="color: var(--accent-secondary);">clear</span> &nbsp; - Clear console<br />
-                    &nbsp;&nbsp;<span style="color: var(--accent-secondary);">whoami</span> &nbsp;- Who is Anurag?
+                    &nbsp;&nbsp;<span style="color: var(--accent-secondary);">whoami</span> &nbsp;- Who is Anurag?<br />&nbsp;&nbsp;<span style="color: var(--accent-secondary);">theme</span> &nbsp; - Switch colour theme (theme ocean)<br />&nbsp;&nbsp;<span style="color: var(--accent-secondary);">sudo hire anurag</span> - Try it 😉
                 `);
                 break;
                 
@@ -97,11 +97,11 @@ document.addEventListener('DOMContentLoaded', function() {
             case 'contact':
                 addOutput(`
                     <span style="color: var(--accent-primary);">Contact Anurag</span><br />
-                    <span style="color: var(--text-secondary);">📧 email@example.com</span><br />
-                    <span style="color: var(--text-secondary);">🐙 github.com/yourusername</span><br />
-                    <span style="color: var(--text-secondary);">🔗 linkedin.com/in/yourusername</span><br />
-                    <span style="color: var(--text-secondary);">💻 leetcode.com/yourusername</span><br />
-                    <span style="color: var(--text-secondary);">📚 geeksforgeeks.org/user/yourusername</span>
+                    <span style="color: var(--text-secondary);">📧 ay073501@gmail.com</span><br />
+                    <span style="color: var(--text-secondary);">🐙 github.com/Anuragyadavdev</span><br />
+                    <span style="color: var(--text-secondary);">🔗 linkedin.com/in/anurag-yadav-0a51022a1</span><br />
+                    <span style="color: var(--text-secondary);">💻 leetcode.com/u/ay073501</span><br />
+                    <span style="color: var(--text-secondary);">📚 geeksforgeeks.org/profile/ay073p91f</span>
                 `);
                 break;
                 
@@ -113,12 +113,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 `);
                 break;
                 
+            case 'sudo hire anurag':
+                window.confetti?.();
+                addOutput('<span style="color: var(--c5);">Permission granted ✓ Offer letter compiling… Let’s talk: ay073501@gmail.com</span>');
+                break;
+            case 'theme': case 'theme neon': case 'theme ocean': case 'theme sunset':
+                addOutput('Theme → ' + window.setTheme?.(trimmed.split(' ')[1]));
+                break;
             case 'clear':
                 output.innerHTML = '';
                 break;
                 
             default:
-                addOutput(`<span class="error">Command not found: ${cmd.trim()}</span><br /><span style="color: var(--text-muted);">Type 'help' for available commands.</span>`);
+                addOutput(`<span class="error">Command not found: </span>${cmd.trim().replace(/[<>&]/g, '')}<br /><span style="color: var(--text-muted);">Type 'help' for available commands.</span>`);
         }
         
         // Scroll to bottom

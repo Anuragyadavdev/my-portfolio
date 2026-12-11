@@ -41,6 +41,7 @@
                 <li><a href="#dsa">DSA</a></li>
                 <li><a href="#journey">Journey</a></li>
                 <li><a href="#contact" class="nav-cta">Contact</a></li>
+                <li><button class="theme-btn" id="themeBtn" aria-label="Change colour theme" title="Change theme (or press Ctrl+K)">🎨</button></li>
             </ul>
             
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
@@ -98,33 +99,20 @@
                     <a href="https://www.geeksforgeeks.org/profile/ay073p91f" aria-label="GeeksforGeeks" title="GeeksforGeeks" id="gfgLink">
                         <i class="fas fa-graduation-cap"></i>
                     </a>
-                    <a href="ay073501@gmail.com" aria-label="Email" title="Email">
+                    <a href="mailto:ay073501@gmail.com" aria-label="Email" title="Email">
                         <i class="fas fa-envelope"></i>
                     </a>
                 </div>
             </div>
             
-            <div class="hero-visual">
-                <div class="terminal-window">
-                    <div class="terminal-header">
-                        <span class="terminal-dot red"></span>
-                        <span class="terminal-dot yellow"></span>
-                        <span class="terminal-dot green"></span>
-                        <span class="terminal-title">developer@anurag: ~</span>
-                    </div>
-                    <div class="terminal-body" id="heroTerminal">
-                        <!-- Animated via JS -->
-                    </div>
+            <div class="hero-visual orbit" id="orbit">
+                <svg viewBox="0 0 600 600" id="orbitSvg" aria-hidden="true"></svg>
+                <!-- Photo slot: add assets/profile.jpg and it appears here automatically -->
+                <div class="photo-slot">
+                    <img src="assets/profile.jpg" alt="Anurag Yadav" onerror="this.remove()" />
+                    <span class="photo-fallback">AY</span>
                 </div>
-                
-                <div class="tech-floating">
-                    <span>React</span>
-                    <span>Node.js</span>
-                    <span>Spring Boot</span>
-                    <span>MongoDB</span>
-                    <span>Tailwind</span>
-                    <span>Docker</span>
-                </div>
+                <p class="orbit-caption" id="orbitCaption">Hover a node to explore · click to jump</p>
             </div>
         </div>
     </section>
@@ -412,28 +400,25 @@
             
             <div class="projects-grid">
                 <!-- Project Card 1 -->
-                <div class="project-card">
+                <div class="project-card" data-video="assets/videos/project-1.mp4" data-arch="">
                     <div class="project-preview">
                         <div class="project-preview-placeholder">
-                            <i class="fas fa-code"></i>
-                            <span>Project Preview</span>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <i class="fas fa-play-circle"></i>
+                            <span>Demo video coming soon</span>
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">[Project Name]</h3>
+                        <h3 class="project-title">[Intervue AI]</h3>
                         <p class="project-desc">
-                            [Brief problem statement and what the project does. Explain the engineering aspect.]
+                            [AI-powered mock interview platform offering topic-wise interviews, adaptive follow-up questions, and personalized performance feedback.]
                         </p>
                         <div class="project-tags">
                             <span>React</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
+                            <span>SpringBoot</span>
+                            <span>MySQL</span>
                         </div>
                         <div class="project-actions">
+                            <button class="btn-sm arch-btn"><i class="fas fa-sitemap"></i> Architecture</button>
                             <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
                             <a href="#" class="btn-sm btn-sm-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                         </div>
@@ -441,21 +426,17 @@
                 </div>
                 
                 <!-- Project Card 2 -->
-                <div class="project-card">
+                <div class="project-card" data-video="assets/videos/project-2.mp4" data-arch="">
                     <div class="project-preview">
                         <div class="project-preview-placeholder">
-                            <i class="fas fa-code"></i>
-                            <span>Project Preview</span>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <i class="fas fa-play-circle"></i>
+                            <span>Demo video coming soon</span>
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">[Project Name]</h3>
+                        <h3 class="project-title">[FinFlow]</h3>
                         <p class="project-desc">
-                            [Brief problem statement and what the project does. Explain the engineering aspect.]
+                            [Financial management system for tracking income, expenses, savings, budgeting, and AI-powered financial insights.]
                         </p>
                         <div class="project-tags">
                             <span>Spring Boot</span>
@@ -463,6 +444,7 @@
                             <span>REST API</span>
                         </div>
                         <div class="project-actions">
+                            <button class="btn-sm arch-btn"><i class="fas fa-sitemap"></i> Architecture</button>
                             <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
                             <a href="#" class="btn-sm btn-sm-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                         </div>
@@ -470,28 +452,25 @@
                 </div>
                 
                 <!-- Project Card 3 -->
-                <div class="project-card">
+                <div class="project-card" data-video="assets/videos/project-3.mp4" data-arch="">
                     <div class="project-preview">
                         <div class="project-preview-placeholder">
-                            <i class="fas fa-code"></i>
-                            <span>Project Preview</span>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <i class="fas fa-play-circle"></i>
+                            <span>Demo video coming soon</span>
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">[Project Name]</h3>
+                        <h3 class="project-title">[SMS]</h3>
                         <p class="project-desc">
-                            [Brief problem statement and what the project does. Explain the engineering aspect.]
+                            [Smart Student Management System for managing student records, academic information, and administrative operations.]
                         </p>
                         <div class="project-tags">
                             <span>React</span>
-                            <span>Firebase</span>
+                            <span>MySQL</span>
                             <span>Tailwind</span>
                         </div>
                         <div class="project-actions">
+                            <button class="btn-sm arch-btn"><i class="fas fa-sitemap"></i> Architecture</button>
                             <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
                             <a href="#" class="btn-sm btn-sm-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                         </div>
@@ -500,7 +479,7 @@
             </div>
             
             <!-- Featured Project -->
-            <div class="featured-project">
+            <!-- <div class="featured-project">
                 <span class="section-label" style="text-align: center;">Featured Project</span>
                 <h3 style="font-size: 1.8rem; text-align: center; margin-bottom: 8px;">
                     <span class="highlight">[Featured Project Name]</span>
@@ -535,7 +514,45 @@
                         <p>[What was the result? What did you learn?]</p>
                     </div>
                 </div>
-            </div>
+            </div> -->
+
+            <div class="featured-project">
+    <span class="section-label" style="text-align: center;">Featured Project</span>
+    <h3 style="font-size: 1.8rem; text-align: center; margin-bottom: 8px;">
+        <span class="highlight">IntervueAI</span>
+    </h3>
+    <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 32px;">
+        AI-powered mock interview platform providing personalized interview practice, adaptive questions, and performance feedback.
+    </p>
+
+    <div class="featured-grid">
+        <div class="featured-item">
+            <span class="featured-label">Problem</span>
+            <p>Lack of accessible, personalized interview practice and structured feedback for candidates.</p>
+        </div>
+        <div class="featured-item">
+            <span class="featured-label">Solution</span>
+            <p>Built an AI mock interview platform with topic-based interviews, adaptive follow-up questions, hints, and performance reports.</p>
+        </div>
+        <div class="featured-item">
+            <span class="featured-label">Architecture</span>
+            <p>React.js Frontend → Spring Boot REST APIs → SQL Database → Gemini API</p>
+        </div>
+        <div class="featured-item">
+            <span class="featured-label">Tech Stack</span>
+            <p>React.js, JavaScript, Spring Boot, SQL, Gemini API</p>
+        </div>
+        <div class="featured-item">
+            <span class="featured-label">Challenges</span>
+            <p>Designing adaptive interview flows, integrating AI-generated responses, and managing interview context and feedback.</p>
+        </div>
+        <div class="featured-item">
+            <span class="featured-label">Outcome</span>
+            <p>Developed an interactive interview preparation platform supporting personalized practice, feedback, and improvement tracking.</p>
+        </div>
+    </div>
+           </div>
+
         </div>
     </section>
     
@@ -552,6 +569,12 @@
                 500+ DSA problems solved across arrays, trees, graphs, DP, and more.
             </p>
             
+            <div class="live-stats" id="liveStats" aria-live="polite">
+                <div class="ls-card"><span class="ls-num" id="lcTotal">500+</span><span>LeetCode solved</span><div class="ls-bar" id="lcBar"></div></div>
+                <div class="ls-card"><span class="ls-num" id="ghRepos">–</span><span>Public GitHub repos</span><div class="ls-repos" id="ghList">Loading latest repos…</div></div>
+                <div class="ls-card ls-wide"><span>GitHub contributions this year</span>
+                    <img src="https://ghchart.rshah.org/a78bfa/Anuragyadavdev" alt="GitHub contribution heatmap" loading="lazy" onerror="this.parentElement.remove()" /></div>
+            </div>
             <div class="dsa-stats">
                 <div class="dsa-big-number">
                     <span class="number">500+</span>
@@ -576,10 +599,15 @@
             
             <!-- DSA Visualization Area -->
             <div class="dsa-visualization" id="dsaViz">
-                <p style="color: var(--text-muted); text-align: center; padding: 40px 0;">
-                    <i class="fas fa-play-circle" style="font-size: 2rem; display: block; margin-bottom: 12px; color: var(--accent-primary);"></i>
-                    Click any category above to see an interactive visualization
-                </p>
+                <div class="viz-head"><h3 id="vizTitle">Arrays</h3>
+                    <div class="viz-controls"><label class="speed">Speed <input type="range" id="vizSpeed" min="300" max="1900" value="1200" /></label><button id="vizBack" aria-label="Step back">Back</button><button id="vizPlay">Play</button><button id="vizStep">Step</button><button id="vizReset">Reset</button></div></div>
+                <div class="viz-input" id="vizInput">
+                    <label>Your numbers <input id="vizNums" placeholder="e.g. 9, 4, 17, 2, 11" /></label>
+                    <label>Target <input id="vizTarget" type="number" placeholder="23" /></label>
+                    <button id="vizRun">Run on my input</button>
+                </div>
+                <div class="viz-stage" id="vizStage"></div>
+                <p class="viz-note" id="vizNote"></p>
             </div>
         </div>
     </section>
@@ -676,7 +704,7 @@
             <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 500px; margin: 0 auto 32px;">
                 Take a look at my resume for the full story.
             </p>
-            <a href="assets/AnuargResume.pdf" class="btn-primary" style="font-size: 1.1rem; padding: 16px 40px;" id="resumeDownload" download>
+            <a href="assets/Anurag Yadav Resume.pdf" class="btn-primary" style="font-size: 1.1rem; padding: 16px 40px;" id="resumeDownload" download>
                 <i class="fas fa-file-pdf"></i> Download Resume
             </a>
         </div>
@@ -703,7 +731,7 @@
                 <a href="https://www.linkedin.com/in/anurag-yadav-0a51022a1/" class="contact-link" id="linkedinContact">
                     <i class="fab fa-linkedin-in"></i> LinkedIn
                 </a>
-                <a href="ay073501@gmail.com" class="contact-link">
+                <a href="mailto:ay073501@gmail.com" class="contact-link">
                     <i class="fas fa-envelope"></i> Email
                 </a>
                 <a href="https://leetcode.com/u/ay073501/" class="contact-link" id="leetcodeContact">
@@ -717,15 +745,15 @@
             <!-- Contact Form (frontend only) -->
             <div style="max-width: 500px; margin: 40px auto 0;">
                 <form id="contactForm" style="display: flex; flex-direction: column; gap: 16px;">
-                    <input type="text" placeholder="Your Name" required style="padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-primary);" />
-                    <input type="email" placeholder="Your Email" required style="padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-primary);" />
-                    <textarea rows="4" placeholder="Your Message" required style="padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-primary); resize: vertical;"></textarea>
+                    <input type="text" name="name" aria-label="Your name" placeholder="Your Name" required style="padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-primary);" />
+                    <input type="email" name="email" aria-label="Your email" placeholder="Your Email" required style="padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-primary);" />
+                    <textarea rows="4" name="message" aria-label="Your message" placeholder="Your Message" required style="padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-primary); resize: vertical;"></textarea>
                     <button type="submit" class="btn-primary" style="justify-content: center;">
                         <i class="fas fa-paper-plane"></i> Send Message
                     </button>
                 </form>
                 <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 8px;">
-                    * This is a frontend-only form. No data is stored.
+                    <span id="formStatus">Messages go straight to my inbox.</span>
                 </p>
             </div>
         </div>
@@ -742,6 +770,17 @@
             </p>
         </div>
     </footer>
+    <div class="video-modal" id="videoModal" hidden><div class="video-box" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+        <button class="arch-close" id="videoClose" aria-label="Close video">✕</button>
+        <h3 id="videoTitle"></h3><div id="videoHolder"></div></div></div>
+    <div class="skill-filter" id="skillFilter" hidden>Showing projects using <b id="sfName"></b> <button id="sfClear" aria-label="Clear filter">✕</button></div>
+    <div class="palette" id="palette" hidden><div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+        <input id="palInput" placeholder="Jump to a section or run an action…" autocomplete="off" /><ul id="palList"></ul>
+        <p class="pal-hint">↑↓ to move · Enter to open · Esc to close</p></div></div>
+    <div class="arch-modal" id="archModal" hidden><div class="arch-box" role="dialog" aria-modal="true" aria-labelledby="archTitle">
+        <button class="arch-close" id="archClose" aria-label="Close">✕</button>
+        <h3 id="archTitle"></h3><div class="arch-flow" id="archFlow"></div><p class="arch-info" id="archInfo">Hover or tap a layer to see what it does.</p>
+    </div></div>
     
     <!-- =========================================
     CONSOLE EASTER EGG
@@ -765,5 +804,9 @@
     <!-- JavaScript -->
     <script src="js/main.js"></script>
     <script src="js/console.js"></script>
+    <script src="js/orbit.js"></script>
+    <script src="js/dsa.js"></script>
+    <script src="js/extras.js"></script>
+    <script src="js/more.js"></script>
 </body>
 </html>
